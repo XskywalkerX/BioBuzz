@@ -69,10 +69,11 @@ public class FlyWheelController {
         lastTargetVel = vel;
 
         double v = targetVel * kV;
+        double a = accel * kA;
         double s = Math.signum(targetVel) * kStatic;
         double p = error * kP;
 
-        return v + s;
+        return v + a + s + p;
     }
 
     public double calculate(double vel) {

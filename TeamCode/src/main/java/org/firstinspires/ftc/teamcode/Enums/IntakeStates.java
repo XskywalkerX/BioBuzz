@@ -5,5 +5,6 @@ public enum IntakeStates {
     IDLE,
     CATCHING,
     EJECTING,
-    DRIVER
+    DRIVER,
+    FLOWER
 }

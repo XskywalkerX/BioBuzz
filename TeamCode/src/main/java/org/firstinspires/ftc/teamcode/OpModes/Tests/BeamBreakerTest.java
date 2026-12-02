@@ -14,6 +14,8 @@ public class BeamBreakerTest extends OpMode {
     public void init() {
         beamBreaker = hardwareMap.get(DigitalChannel.class, "BeamBreaker");
         beamBreaker.setMode(DigitalChannel.Mode.INPUT);
+        // Break-beam sensors commonly read LOW while blocked.
+        previousBeamBroken = !beamBreaker.getState();
         telemetry.addLine("Beam breaker ready");
         telemetry.addLine("Move a ball through the sensor to test it.");
         telemetry.update();
@@ -21,17 +23,17 @@ public class BeamBreakerTest extends OpMode {
 
     @Override
     public void loop() {
-        // Typical break-beam sensors are LOW while blocked. If yours reads
-        // BLOCKED while clear, remove the ! below to invert the interpretation.
         boolean beamBroken = !beamBreaker.getState();
-        // Count once when the ball first blocks the beam, not on every loop.
-        if (beamBroken && !previousBeamBroken) {
+        // A pass is complete when the beam changes from blocked back to clear.
+        // This counts once per ball instead of counting every loop it blocks.
+        boolean ballPassed = !beamBroken && previousBeamBroken;
+        if (ballPassed) {
             ballsDetected++;
         }
         previousBeamBroken = beamBroken;
         telemetry.addData("Beam", beamBroken ? "BLOCKED" : "CLEAR");
         telemetry.addData("Ball passes", ballsDetected);
-        telemetry.addData("Status", beamBroken ? "Ball detected" : "Waiting for ball");
+        telemetry.addData("Status", ballPassed ? "Ball passed!" : (beamBroken ? "Ball in beam" : "Waiting for ball"));
         telemetry.update();
     }
 }

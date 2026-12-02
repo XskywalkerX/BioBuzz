@@ -19,7 +19,7 @@ import java.util.Map;
 
 public class Robot {
 
-    DcMotorEx intake, pollenShooter, nectarShooter;
+    DcMotorEx intake, pollenShooter, nectarShooter, reaper;
     Servo portaPollen;
     Servo portaNectar;
 
@@ -35,22 +35,35 @@ public class Robot {
         intake = hwMap.get(DcMotorEx.class, "intake");
         pollenShooter = hwMap.get(DcMotorEx.class, "shooterPollen");
         nectarShooter = hwMap.get(DcMotorEx.class, "shooterNectar");
+        reaper = hwMap.get(DcMotorEx.class, "Ceifador");
         portaPollen = hwMap.get(Servo.class, "portaPollen");
         portaNectar = hwMap.get(Servo.class, "portaNectar");
 
+
         pollenShooter.setDirection(DcMotorSimple.Direction.REVERSE);
+        nectarShooter.setDirection(DcMotorSimple.Direction.REVERSE);
+
 //        ll = hwMap.get(Limelight3A.class, "Limelight");
         follower = Constants.create(hwMap);
 
         pollenShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
         nectarShooter.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
+        pollenShooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        nectarShooter.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        reaper.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
+        intake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
         motor.put(pollenShooter, "Pollen Shooter");
         motor.put(nectarShooter, "Nectar Shooter");
         motor.put(intake, "Intake");
+        motor.put(reaper, "Ceifador");
 
         servo.put(portaPollen, "Pollen Stopper");
         servo.put(portaNectar, "Nectar Stopper");
+
+
     }
 
 //    public void startLL() {
@@ -61,6 +74,8 @@ public class Robot {
 
     public DcMotorEx getIntake(){return intake;}
     public DcMotorEx getNectarShooter(){return nectarShooter;}
+
+    public DcMotorEx getReaper(){return reaper;}
     public Servo getPortaPollen(){return portaPollen;}
     public Servo getPortaNectar(){return portaNectar;}
     public DcMotorEx getPollenShooter(){return pollenShooter;}

@@ -46,7 +46,7 @@ public class ShooterSystem {
         controller.setTargetVel(config.calculateTargetVelocity(distance));
 
         double output = controller.calculate(
-                config.shooter.getVelocity()
+                Math.abs(config.shooter.getVelocity())
         );
 
         switch (CS) {
@@ -56,10 +56,9 @@ public class ShooterSystem {
                 config.shooter.setPower(0);
                 break;
             case SHOOTING:
-                config.shooter.setPower(-output);
+                config.shooter.setPower(output);
                 break;
         }
-
         PS = CS;
     }
     public void setShooterState(ShooterStates state) {
